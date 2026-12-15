@@ -1,0 +1,52 @@
+{
+  "input": {
+    "uri": "at://did:plc:hrg5jvudrxt7lpwiwrbgqkg7/work.sequential.series/3mxfh75nyxc2h",
+    "cid": "bafyreiaqqyb73mjajhyc2nk27rl7o4npxvgjxervvsuz6dy3pmhdfllske",
+    "record": {
+      "$type": "work.sequential.series",
+      "title": [
+        {
+          "lang": "en",
+          "text": "A God Of No Importance"
+        }
+      ],
+      "banner": {
+        "ref": {
+          "$link": "bafkreigahjz5cs3t2x7xgvh3f2zn42frjjwgwmsuu7m2d6uukqhmytbm24"
+        },
+        "size": 1075088,
+        "$type": "blob",
+        "mimeType": "image/png"
+      },
+      "format": "page",
+      "poster": {
+        "ref": {
+          "$link": "bafkreiayojhl3lqfumx2rjqcnkwmkvluynolv7smizhdb7tvbwmgrk4xlq"
+        },
+        "size": 1152668,
+        "$type": "blob",
+        "mimeType": "image/png"
+      },
+      "chapters": ["at://did:plc:hrg5jvudrxt7lpwiwrbgqkg7/work.sequential.chapter/3mxfhnzy32c2h"],
+      "createdAt": "2026-10-08T22:03:23.043Z",
+      "categories": ["supernatural", "thriller", "horror"],
+      "description": [
+        {
+          "lang": "en",
+          "text": "A gothic horror story about reckoning with the cycle of violence in your life, the mutual collapse of humans vs. nature and the complex and shifting nature of identity."
+        }
+      ],
+      "nativeLanguage": "en",
+      "readingDirection": "ltr"
+    }
+  },
+  "expected": {
+    "supported": true,
+    "subject": {
+      "uri": "at://did:plc:hrg5jvudrxt7lpwiwrbgqkg7/work.sequential.series/3mxfh75nyxc2h",
+      "cid": "bafyreiaqqyb73mjajhyc2nk27rl7o4npxvgjxervvsuz6dy3pmhdfllske",
+      "title": "A God Of No Importance",
+      "type": "webcomic"
+    }
+  }
+}

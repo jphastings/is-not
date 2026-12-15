@@ -1,0 +1,24 @@
+{
+  "input": {
+    "uri": "at://did:plc:vvnpvyrbcq4qh2pzqsaspf6v/fm.plyr.track/3m6cptxcpz22h",
+    "cid": "bafyreieug6w3gr4vpaahn5ys7lntj7tjfhdiznd4amv5xxvn2vrmbfynme",
+    "record": {
+      "$type": "fm.plyr.track",
+      "album": "Acoustic Player",
+      "title": "4-2017",
+      "artist": "kn00t",
+      "audioUrl": "https://pub-d4ed8a1e39d44dac85263d86ad5676fd.r2.dev/audio/37bcd0a8228cbbca.mp3",
+      "fileType": "mp3",
+      "createdAt": "2025-11-23T16:32:10.734904Z"
+    }
+  },
+  "expected": {
+    "supported": true,
+    "subject": {
+      "uri": "at://did:plc:vvnpvyrbcq4qh2pzqsaspf6v/fm.plyr.track/3m6cptxcpz22h",
+      "cid": "bafyreieug6w3gr4vpaahn5ys7lntj7tjfhdiznd4amv5xxvn2vrmbfynme",
+      "title": "4-2017 (kn00t)",
+      "type": "music-track"
+    }
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "id": "at.isnot.lens.work-sequential-series",
+  "description": "A Sequential series is a webcomic; the tag subject is that series.",
+  "source": "work.sequential.series",
+  "target": "at.isnot.review#subject",
+  "extensions": {
+    "at.isnot": {
+      "title": ["title.0.text"]
+    }
+  },
+  "steps": [{ "add_field": { "name": "type", "kind": "string", "fallback": "webcomic" } }]
+}

@@ -111,9 +111,11 @@ has them (below), then name-like fields on the source record (`title`, `name`,
 union-typed property can't be hoisted by a lens step (same limitation as identifiers,
 below), and some collections keep the name in the record key rather than the record.
 `"title"` lists dotted paths on the **source** record, tried in order when the view has no
-`title`; the reserved path `"$rkey"` means the uri's record key. `lenses/network.cosmik.card.json`
-uses `["content.metadata.title", "content.url", "content.text"]`; `lenses/sh.tangled.repo.json`
-uses `["$rkey"]` behind an optional `name`.
+`title`; the reserved path `"$rkey"` means the uri's record key. A numeric segment indexes
+into an array (`"title.0.text"` is the first entry's `text`).
+`lenses/network.cosmik.card.json` uses `["content.metadata.title", "content.url",
+"content.text"]`; `lenses/sh.tangled.repo.json` uses `["$rkey"]` behind an optional
+`name`.
 
 **The `extensions["at.isnot"]["identifiers"]` convention.** panproto's lens `get` drops
 ref-typed properties from its output (bean ISNOT-qvqp), so an identifiers object — nearly

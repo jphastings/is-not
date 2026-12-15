@@ -1,9 +1,10 @@
 import { readdirSync, readFileSync, statSync } from 'node:fs';
 import { join } from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { describe, expect, it } from 'vitest';
 import { buildReview, fetchRecord, loadLenses } from './index.ts';
 
-const testdata = new URL('../testdata/', import.meta.url).pathname;
+const testdata = fileURLToPath(new URL('../testdata/', import.meta.url));
 
 function fixtures(dir: string): [string, { input: unknown; expected: unknown }][] {
   return readdirSync(dir).flatMap((name) => {

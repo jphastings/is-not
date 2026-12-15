@@ -1,0 +1,70 @@
+{
+  "input": {
+    "uri": "at://did:plc:m4dkfrnfmiakdjrfbyxoyxfq/work.sequential.series/3mz63vceno225",
+    "cid": "bafyreih4enkvlut2tcxmouvimrwcw7g3cyv7fnrsiisdnjjkadtkd42f6m",
+    "record": {
+      "$type": "work.sequential.series",
+      "title": [
+        {
+          "lang": "ru",
+          "text": "Ноосфера"
+        },
+        {
+          "lang": "en",
+          "text": "Noosphere"
+        }
+      ],
+      "banner": {
+        "ref": {
+          "$link": "bafkreiau7zbzmeiyhvr53niihywfbwqcbu65a6d7onx2hvuymgk34mmroy"
+        },
+        "size": 208714,
+        "$type": "blob",
+        "mimeType": "image/jpeg"
+      },
+      "format": "page",
+      "labels": {
+        "$type": "com.atproto.label.defs#selfLabels",
+        "values": [
+          {
+            "val": "violence"
+          },
+          {
+            "val": "alcohol"
+          }
+        ]
+      },
+      "poster": {
+        "ref": {
+          "$link": "bafkreietkdwb2jnaipapdgfd3rriwvlamllqypgghgb4ncb5dijosrdbx4"
+        },
+        "size": 227052,
+        "$type": "blob",
+        "mimeType": "image/jpeg"
+      },
+      "createdAt": "2026-10-31T10:41:59.900Z",
+      "categories": ["mystery", "supernatural", "foundFamily"],
+      "description": [
+        {
+          "lang": "ru",
+          "text": "Городское фэнтези о дружбе, смысле жизни и других сверхъестественных штуках. Четверо друзей расследуют секреты индустриального города Н-16, контролируемого таинственной корпорацией «Ноосфера»."
+        },
+        {
+          "lang": "en",
+          "text": "Paranormal mystery drama about friendship, purpose, and other supernatural things. Four friends investigate the secrets of the industrial town N-16 controlled by the mysterious corporation Noosphere."
+        }
+      ],
+      "nativeLanguage": "en",
+      "readingDirection": "ltr"
+    }
+  },
+  "expected": {
+    "supported": true,
+    "subject": {
+      "uri": "at://did:plc:m4dkfrnfmiakdjrfbyxoyxfq/work.sequential.series/3mz63vceno225",
+      "cid": "bafyreih4enkvlut2tcxmouvimrwcw7g3cyv7fnrsiisdnjjkadtkd42f6m",
+      "title": "Ноосфера",
+      "type": "webcomic"
+    }
+  }
+}
