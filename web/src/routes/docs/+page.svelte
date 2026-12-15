@@ -26,6 +26,8 @@
     createdAt: timestamp,
     updatedAt: timestamp,
   });
+
+  const packageLink = (name: string) => `<a href="https://npmx.dev/package/${name}" target="_blank" rel="external noopener">${name}</a>`;
 </script>
 
 <svelte:head>
@@ -96,8 +98,8 @@
     <h2 class="display">{m.docs_use_heading()}</h2>
     <ul>
       <li>{m.docs_use_read()}</li>
-      <li>{m.docs_use_write()}</li>
-      <li>{m.docs_use_show()}</li>
+      <li>{@html m.docs_use_write({ lenses: packageLink('@is-not/lenses') })}</li>
+      <li>{@html m.docs_use_show({ sentence: packageLink('@is-not/sentence') })}</li>
     </ul>
   </section>
 
@@ -114,8 +116,8 @@
           >{m.docs_link_lexicon()}</a
         >
       </li>
-      <li><a href="https://www.npmjs.com/package/@is-not/lenses">{m.docs_link_lenses()}</a></li>
-      <li><a href="https://www.npmjs.com/package/@is-not/sentence">{m.docs_link_sentence()}</a></li>
+      <li>{@html packageLink('@is-not/lenses')}</li>
+      <li>{@html packageLink('@is-not/sentence')}</li>
       <li><a href="https://github.com/jphastings/is-not">{m.docs_link_source()}</a></li>
     </ul>
   </section>
@@ -255,7 +257,7 @@
     padding: 0;
   }
 
-  a {
+  li :global(a) {
     color: var(--moss-deep);
   }
 </style>
