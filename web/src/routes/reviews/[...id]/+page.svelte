@@ -1,5 +1,6 @@
 <script lang="ts">
   import type { Direction } from '@is-not/lenses';
+  import { untrack } from 'svelte';
   import { page } from '$app/state';
   import { resolveSubject } from '$lib/lenses';
   import { m } from '$lib/paraglide/messages.js';
@@ -40,7 +41,7 @@
   );
   const subjectType = $derived(resolved?.type ?? listing?.subjectType ?? null);
 
-  const directionOrder: Direction[] = [2, 1, 0, -1, -2];
+  const directionOrder: Direction[] = [-2, -1, 0, 1, 2];
   const directionLabels: Record<Direction, () => string> = {
     2: m.dir_2,
     1: m.dir_1,
@@ -48,6 +49,11 @@
     '-1': m.dir_m1,
     '-2': m.dir_m2,
   };
+
+  const partial = $derived(!!listing && listing.filters.directions.length < directionOrder.length);
+  // A filtered URL starts open, then the element keeps its own state. Spread rather than
+  // bound, or an unfiltered page would close a bar opened before this script loaded.
+  const startsOpen = untrack(() => (partial ? { open: true } : {}));
 
   type Filters = { type: string | null; adjective: string | null; directions: Direction[] };
 
@@ -156,6 +162,14 @@
       </ul>
 
       <nav class="directions" aria-label={m.filter_directions()}>
+        <details {...startsOpen}>
+          <summary>
+            <span class="pill secondary small label">{m.filter_show()}</span>
+            <span class="pill small" class:secondary={partial}>
+              {partial ? m.filter_some_strengths() : m.filter_all_strengths()}
+            </span>
+          </summary>
+        </details>
         {#each directionOrder as d (d)}
           <a
             class="pill secondary small"
@@ -252,6 +266,10 @@
     margin-bottom: var(--space-4);
   }
 
+  .types {
+    margin-bottom: var(--space-5);
+  }
+
   .pill.small {
     padding: var(--space-1) var(--space-4);
     font-size: var(--step--1);
@@ -266,12 +284,47 @@
      of page between them, and only the group's outer corners are rounded. */
   .directions {
     gap: 1px;
+    justify-content: flex-end;
   }
 
-  /* Tighter than other small pills so all five fit one line on a phone. */
+  /* The label is part of the summary: no pointer events of its own, so it never takes
+     the pill's hover look and a click on it lands on the summary. */
+  .directions .label {
+    pointer-events: none;
+  }
+
+  .directions summary {
+    display: flex;
+    gap: 1px;
+    list-style: none;
+    cursor: pointer;
+    border-radius: var(--radius-pill);
+  }
+
+  .directions summary::-webkit-details-marker {
+    display: none;
+  }
+
+  /* The toggles are the details' siblings, not its content, so they stay flex items of the nav. */
+  .directions details:not([open]) ~ a,
+  .directions details[open] summary > :last-child {
+    display: none;
+  }
+
+  /* Tighter than other small pills so all six fit one line on a phone. */
   .directions .pill {
     border-radius: 0;
     padding-inline: var(--space-3);
+  }
+
+  @media (max-width: 27rem) {
+    .directions {
+      justify-content: center;
+    }
+
+    .directions .pill {
+      padding-inline: 0.4rem;
+    }
   }
 
   .directions .pill:first-child {
@@ -291,12 +344,16 @@
 
   .cloud {
     list-style: none;
-    margin: 0 0 var(--space-6);
+    margin: 0 0 var(--space-5);
     padding: 0;
     display: flex;
     flex-wrap: wrap;
-    align-items: baseline;
+    align-items: center;
     gap: var(--space-2) var(--space-4);
+  }
+
+  .cloud li {
+    display: flex;
   }
 
   .cloud a {
