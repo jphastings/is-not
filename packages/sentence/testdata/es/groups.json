@@ -1,0 +1,14 @@
+{
+  "review": {
+    "subject": { "uri": "at://did:plc:x/app.rpg.actor/1", "title": "Piranesi" },
+    "tags": [
+      { "direction": 2, "adjective": "genial" },
+      { "direction": 1, "adjective": "útil" },
+      { "direction": 0, "adjective": "raro" },
+      { "direction": -1, "adjective": "lento" },
+      { "direction": -2, "adjective": "caro" }
+    ],
+    "locale": "es"
+  },
+  "text": "Piranesi es muy genial, es útil, puede ser raro, no es lento y no es nada caro"
+}

@@ -45,6 +45,8 @@ subtag to `en`; pass `localeMode: 'override'` to force `options.locale`).
 
 Apps can register their own translations at runtime with `registerLocale('fr', messages)`; a locale shipped in the package is a pull request.
 
+A locale whose negated adjectives are joined by a word its `Intl.ListFormat` disjunction can't give (Spanish "ni") sets the optional `nor`, which replaces the final separator of a negative group.
+
 Add a `Messages` object under `src/locales/`, following the shape in
 `src/locales/en.ts`, and register it in the `locales` map in `src/index.ts`.
 Add fixtures under `testdata/<locale>/` mirroring `testdata/en/` — the
