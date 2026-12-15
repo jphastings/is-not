@@ -1,5 +1,6 @@
 <script lang="ts">
   import type { Direction } from '@is-not/lenses';
+  import { tick } from 'svelte';
   import { page } from '$app/state';
   import { resolveSubject } from '$lib/lenses';
   import { m } from '$lib/paraglide/messages.js';
@@ -40,7 +41,7 @@
   );
   const subjectType = $derived(resolved?.type ?? listing?.subjectType ?? null);
 
-  const directionOrder: Direction[] = [2, 1, 0, -1, -2];
+  const directionOrder: Direction[] = [-2, -1, 0, 1, 2];
   const directionLabels: Record<Direction, () => string> = {
     2: m.dir_2,
     1: m.dir_1,
@@ -48,6 +49,18 @@
     '-1': m.dir_m1,
     '-2': m.dir_m2,
   };
+
+  // Stays open once opened, and for a partial filter: "all strengths" would be untrue.
+  let expanded = $state(false);
+  const showStrengths = $derived(
+    expanded || (listing?.filters.directions.length ?? directionOrder.length) < directionOrder.length,
+  );
+  let strengthsNav: HTMLElement | undefined = $state();
+  async function expand() {
+    expanded = true;
+    await tick();
+    strengthsNav?.querySelector('a')?.focus();
+  }
 
   type Filters = { type: string | null; adjective: string | null; directions: Direction[] };
 
@@ -155,18 +168,27 @@
         {/each}
       </ul>
 
-      <nav class="directions" aria-label={m.filter_directions()}>
-        {#each directionOrder as d (d)}
-          <a
-            class="pill secondary small"
-            class:active={listing.filters.directions.includes(d)}
-            href={directionHref(d)}
-            data-sveltekit-noscroll
-            data-sveltekit-keepfocus
-          >
-            {directionLabels[d]()}
-          </a>
-        {/each}
+      <nav class="directions" aria-label={m.filter_directions()} bind:this={strengthsNav}>
+        {#if showStrengths}
+          <span class="pill secondary small label">{m.filter_show()}</span>
+          {#each directionOrder as d (d)}
+            <a
+              class="pill secondary small"
+              class:active={listing.filters.directions.includes(d)}
+              href={directionHref(d)}
+              onclick={() => (expanded = true)}
+              data-sveltekit-noscroll
+              data-sveltekit-keepfocus
+            >
+              {directionLabels[d]()}
+            </a>
+          {/each}
+        {:else}
+          <button type="button" class="collapsed" aria-expanded="false" onclick={expand}>
+            <span class="pill secondary small label">{m.filter_show()}</span>
+            <span class="pill small">{m.filter_all_strengths()}</span>
+          </button>
+        {/if}
       </nav>
 
       {#if listing.reviews.length === 0}
@@ -252,6 +274,10 @@
     margin-bottom: var(--space-4);
   }
 
+  .types {
+    margin-bottom: var(--space-5);
+  }
+
   .pill.small {
     padding: var(--space-1) var(--space-4);
     font-size: var(--step--1);
@@ -266,12 +292,39 @@
      of page between them, and only the group's outer corners are rounded. */
   .directions {
     gap: 1px;
+    justify-content: flex-end;
   }
 
-  /* Tighter than other small pills so all five fit one line on a phone. */
+  /* A label, not a control: keeps the pill's global hover/active/cursor styles off it. */
+  .directions .label {
+    pointer-events: none;
+  }
+
+  .directions .collapsed {
+    display: flex;
+    gap: 1px;
+    padding: 0;
+    border: 0;
+    background: none;
+    font: inherit;
+    cursor: pointer;
+    border-radius: var(--radius-pill);
+  }
+
+  /* Tighter than other small pills so all six fit one line on a phone. */
   .directions .pill {
     border-radius: 0;
     padding-inline: var(--space-3);
+  }
+
+  @media (max-width: 27rem) {
+    .directions {
+      justify-content: center;
+    }
+
+    .directions .pill {
+      padding-inline: 0.4rem;
+    }
   }
 
   .directions .pill:first-child {
@@ -291,12 +344,16 @@
 
   .cloud {
     list-style: none;
-    margin: 0 0 var(--space-6);
+    margin: 0 0 var(--space-5);
     padding: 0;
     display: flex;
     flex-wrap: wrap;
-    align-items: baseline;
+    align-items: center;
     gap: var(--space-2) var(--space-4);
+  }
+
+  .cloud li {
+    display: flex;
   }
 
   .cloud a {
