@@ -1,5 +1,11 @@
 # @is-not/lenses
 
+## 0.9.0
+
+### Minor Changes
+
+- adcff9a: Add lenses for `fm.plyr.track` (plyr.fm tracks) and `work.sequential.series` (webcomics, new `webcomic` type). Title paths may now index into arrays.
+
 ## 0.8.0
 
 ### Minor Changes
