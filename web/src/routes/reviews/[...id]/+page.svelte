@@ -1,6 +1,6 @@
 <script lang="ts">
   import type { Direction } from '@is-not/lenses';
-  import { tick } from 'svelte';
+  import { untrack } from 'svelte';
   import { page } from '$app/state';
   import { resolveSubject } from '$lib/lenses';
   import { m } from '$lib/paraglide/messages.js';
@@ -50,17 +50,10 @@
     '-2': m.dir_m2,
   };
 
-  // Stays open once opened, and for a partial filter: "all strengths" would be untrue.
-  let expanded = $state(false);
-  const showStrengths = $derived(
-    expanded || (listing?.filters.directions.length ?? directionOrder.length) < directionOrder.length,
-  );
-  let strengthsNav: HTMLElement | undefined = $state();
-  async function expand() {
-    expanded = true;
-    await tick();
-    strengthsNav?.querySelector('a')?.focus();
-  }
+  const partial = $derived(!!listing && listing.filters.directions.length < directionOrder.length);
+  // A filtered URL starts open, then the element keeps its own state. Spread rather than
+  // bound, or an unfiltered page would close a bar opened before this script loaded.
+  const startsOpen = untrack(() => (partial ? { open: true } : {}));
 
   type Filters = { type: string | null; adjective: string | null; directions: Direction[] };
 
@@ -168,27 +161,26 @@
         {/each}
       </ul>
 
-      <nav class="directions" aria-label={m.filter_directions()} bind:this={strengthsNav}>
-        {#if showStrengths}
-          <span class="pill secondary small label">{m.filter_show()}</span>
-          {#each directionOrder as d (d)}
-            <a
-              class="pill secondary small"
-              class:active={listing.filters.directions.includes(d)}
-              href={directionHref(d)}
-              onclick={() => (expanded = true)}
-              data-sveltekit-noscroll
-              data-sveltekit-keepfocus
-            >
-              {directionLabels[d]()}
-            </a>
-          {/each}
-        {:else}
-          <button type="button" class="collapsed" aria-expanded="false" onclick={expand}>
+      <nav class="directions" aria-label={m.filter_directions()}>
+        <details {...startsOpen}>
+          <summary>
             <span class="pill secondary small label">{m.filter_show()}</span>
-            <span class="pill small">{m.filter_all_strengths()}</span>
-          </button>
-        {/if}
+            <span class="pill small" class:secondary={partial}>
+              {partial ? m.filter_some_strengths() : m.filter_all_strengths()}
+            </span>
+          </summary>
+        </details>
+        {#each directionOrder as d (d)}
+          <a
+            class="pill secondary small"
+            class:active={listing.filters.directions.includes(d)}
+            href={directionHref(d)}
+            data-sveltekit-noscroll
+            data-sveltekit-keepfocus
+          >
+            {directionLabels[d]()}
+          </a>
+        {/each}
       </nav>
 
       {#if listing.reviews.length === 0}
@@ -295,20 +287,28 @@
     justify-content: flex-end;
   }
 
-  /* A label, not a control: keeps the pill's global hover/active/cursor styles off it. */
+  /* The label is part of the summary: no pointer events of its own, so it never takes
+     the pill's hover look and a click on it lands on the summary. */
   .directions .label {
     pointer-events: none;
   }
 
-  .directions .collapsed {
+  .directions summary {
     display: flex;
     gap: 1px;
-    padding: 0;
-    border: 0;
-    background: none;
-    font: inherit;
+    list-style: none;
     cursor: pointer;
     border-radius: var(--radius-pill);
+  }
+
+  .directions summary::-webkit-details-marker {
+    display: none;
+  }
+
+  /* The toggles are the details' siblings, not its content, so they stay flex items of the nav. */
+  .directions details:not([open]) ~ a,
+  .directions details[open] summary > :last-child {
+    display: none;
   }
 
   /* Tighter than other small pills so all six fit one line on a phone. */

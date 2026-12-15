@@ -110,6 +110,7 @@
   "filter_all": "All",
   "filter_show": "Show",
   "filter_all_strengths": "all strengths",
+  "filter_some_strengths": "some strengths",
   "filter_types": "Filter by type",
   "filter_adjectives": "Filter by adjective",
   "filter_directions": "Filter by strength",
