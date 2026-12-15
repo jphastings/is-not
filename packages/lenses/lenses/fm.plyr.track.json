@@ -1,0 +1,12 @@
+{
+  "id": "at.isnot.lens.fm-plyr-track",
+  "description": "A plyr.fm track record names a track; the tag subject is that track.",
+  "source": "fm.plyr.track",
+  "target": "at.isnot.review#subject",
+  "extensions": {
+    "at.isnot": {
+      "titleTemplate": { "base": "title", "detail": "artist" }
+    }
+  },
+  "steps": [{ "add_field": { "name": "type", "kind": "string", "fallback": "music-track" } }]
+}

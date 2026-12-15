@@ -80,6 +80,16 @@ const SOURCES: &[LensSource] = &[
         lexicon: include_str!("../lexicons/place/stream/livestream.json"),
     },
     LensSource {
+        nsid: "fm.plyr.track",
+        document: include_str!("../lenses/fm.plyr.track.json"),
+        lexicon: include_str!("../lexicons/fm/plyr/track.json"),
+    },
+    LensSource {
+        nsid: "work.sequential.series",
+        document: include_str!("../lenses/work.sequential.series.json"),
+        lexicon: include_str!("../lexicons/work/sequential/series.json"),
+    },
+    LensSource {
         nsid: "sh.tangled.repo",
         document: include_str!("../lenses/sh.tangled.repo.json"),
         lexicon: include_str!("../lexicons/sh/tangled/repo.json"),
@@ -312,7 +322,10 @@ fn title_at(uri: &str, record: &Map<String, Value>, path: &str) -> Option<String
     }
     let mut cur = Some(&Value::Object(record.clone()));
     for key in path.split('.') {
-        cur = cur.and_then(|v| v.get(key));
+        cur = cur.and_then(|v| match key.parse::<usize>() {
+            Ok(i) if v.is_array() => v.get(i),
+            _ => v.get(key),
+        });
     }
     cur.and_then(Value::as_str).map(str::to_owned)
 }
