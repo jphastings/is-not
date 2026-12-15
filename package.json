@@ -11,9 +11,9 @@
     "release": "pnpm -r run build && changeset publish"
   },
   "devDependencies": {
-    "@changesets/cli": "^3.0.3",
-    "railway": "^3.11.0",
-    "vite-plus": "^0.2.7"
+    "@changesets/cli": "^3.2.0",
+    "railway": "^3.22.0",
+    "vite-plus": "^0.2.9"
   },
   "packageManager": "pnpm@11.25.0"
 }
