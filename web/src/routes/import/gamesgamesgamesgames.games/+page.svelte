@@ -8,7 +8,7 @@
 
   const domain = 'gamesgamesgamesgames.games';
   const sources = [{ key: 'like', label: m.import_source_like() }];
-  const defaults: Record<string, Tag> = { like: { direction: 1, adjective: 'good' } };
+  const defaults: Record<string, Tag> = { like: { direction: 1, adjective: m.good_adjective() } };
 </script>
 
 <ImportPage {data} {form} {domain} {sources} {defaults} />

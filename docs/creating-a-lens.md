@@ -243,6 +243,7 @@ that skip the Rust toolchain.
 - [ ] `packages/lenses/lexicons/<nsid-as-path>.json` — the vendored source lexicon, verbatim
 - [ ] `SOURCES` entry in `packages/lenses/src/lib.rs`
 - [ ] `packages/lenses/testdata/<nsid>/*.json` — fixture(s), with hand-written `expected`
-- [ ] Add any new `type` value to `knownValues` in `lexicons/at/isnot/review.json`
+- [ ] Add any new `type` value to `knownValues` in `lexicons/at/isnot/review.json`,
+  and its label: a `type_*` message in every `web/messages/*.json`, listed in `web/src/lib/subjectType.ts`
 - [ ] A changeset under `.changeset/`
 - [ ] **Not** `packages/lenses/dist/` — it's git-ignored and built by CI; never commit it

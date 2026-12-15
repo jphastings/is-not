@@ -8,7 +8,7 @@
 
   const domain = 'standard.site';
   const sources = [{ key: 'recommend', label: m.import_source_recommend() }];
-  const defaults: Record<string, Tag> = { recommend: { direction: 1, adjective: 'good' } };
+  const defaults: Record<string, Tag> = { recommend: { direction: 1, adjective: m.good_adjective() } };
 </script>
 
 <ImportPage {data} {form} {domain} {sources} {defaults} />

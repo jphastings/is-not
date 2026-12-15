@@ -34,10 +34,7 @@ async function subjectCard(uri: string): Promise<Uint8Array | undefined> {
   if (collection === COLLECTION) return undefined;
   const reviews = listReviews({ subjectUri: uri });
   if (reviews.length === 0) return undefined;
-  const parts = subjectPhrase(
-    reviews[0].subject,
-    reviews.flatMap((r) => r.tags),
-  );
+  const parts = subjectPhrase(reviews[0].subject, reviews);
   return phrasePng(parts);
 }
 

@@ -6,9 +6,11 @@
 
 <script lang="ts">
   import { enhance } from '$app/forms';
-  import { reviewSentence, sortTags } from '@is-not/sentence';
+  import { resolveLocale, reviewSentence, sortTags } from '@is-not/sentence';
   import type { Tag } from '@is-not/lenses';
   import { m } from '$lib/paraglide/messages.js';
+  import { getLocale, type Locale } from '$lib/paraglide/runtime.js';
+  import { typeLabel } from '$lib/subjectType';
   import Sentence from '$lib/Sentence.svelte';
   import TagRow from '$lib/TagRow.svelte';
   import type { ListedReview } from '$lib/server/db';
@@ -43,9 +45,13 @@
   const parts = $derived(
     reviewSentence(
       { subject: review.subject, tags: review.tags, locale: review.locale },
-      who ? { who: { handle: review.handle, did: review.did, self: editable } } : {},
+      {
+        locale: getLocale(),
+        ...(who && { who: { handle: review.handle, did: review.did, self: editable } }),
+      },
     ),
   );
+  const sentenceLocale = $derived(resolveLocale(review.locale, { locale: getLocale() }) as Locale);
 
   // Everything the sentence puts before the subject ("You think " / "@handle
   // thinks "), so the editable branch can prefix its hand-built subject link
@@ -122,6 +128,7 @@
               onRemove={() => removeTag(i)}
               sole={tags.length === 1}
               nextEmpty={tags[i + 1]?.adjective.trim() === ''}
+              locale={sentenceLocale}
             />
           {/each}
         </ul>
@@ -130,7 +137,7 @@
           class="plain and"
           onclick={() => (tags = [...tags, { direction: 1, adjective: '' }])}
         >
-          {m.add_another()}
+          {m.add_another({}, { locale: sentenceLocale })}
         </button>
         {#if saveable}
           <button class="pill small" disabled={sending}>{m.update()}</button>
@@ -155,7 +162,7 @@
     {/if}
   </div>
   <span class="meta">
-    {#if showType}<span class="type">{review.subject.type.replaceAll('-', ' ')}</span>{/if}
+    {#if showType}<span class="type">{typeLabel(review.subject.type)}</span>{/if}
     {#if review.stale}
       <span class="stale" role="img" aria-label={m.review_earlier_version()} title={m.review_earlier_version()}>
         <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 3 2 21h20zM12 10v5m0 3v.5" /></svg>
