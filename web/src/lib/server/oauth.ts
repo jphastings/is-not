@@ -61,8 +61,9 @@ async function build(): Promise<NodeOAuthClient> {
 const PRIVATE_MEMBERS = ['d', 'p', 'q', 'dp', 'dq', 'qi', 'oth', 'k'];
 
 /**
- * The keyset's own jwks still carries the private members, so publishing it
- * verbatim would hand out the signing key. Strip them before serving.
+ * Older @atproto/jwk-jose releases put the private members in the keyset's
+ * jwks. Current ones do not, but this is the signing key, so a second guard
+ * stays: strip them before serving whatever the library hands over.
  */
 export function publicJwks(jwks: { readonly keys: readonly Readonly<object>[] }): {
   keys: Record<string, unknown>[];
