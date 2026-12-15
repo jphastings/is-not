@@ -14,13 +14,13 @@
     "check:watch": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json --watch"
   },
   "devDependencies": {
-    "@atproto/api": "^0.20.44",
+    "@atproto/api": "^0.34.0",
     "@atproto/common-web": "^0.5.22",
-    "@atproto/jwk-jose": "^0.2.5",
-    "@atproto/oauth-client-node": "^0.5.25",
+    "@atproto/jwk-jose": "^0.3.0",
+    "@atproto/oauth-client-node": "^0.6.0",
     "@fontsource-variable/atkinson-hyperlegible-next": "^5.3.1",
     "@fontsource-variable/baloo-2": "^5.3.1",
-    "@inlang/paraglide-js": "^2.29.3",
+    "@inlang/paraglide-js": "^3.5.1",
     "@is-not/lenses": "workspace:*",
     "@is-not/sentence": "workspace:*",
     "@resvg/resvg-wasm": "^2.6.2",
@@ -33,7 +33,7 @@
     "svelte": "^5.61.0",
     "svelte-check": "^4.8.0",
     "typescript": "^6.0.3",
-    "vite": "^8.4.2",
-    "vite-plus": "^0.2.9"
+    "vite": "catalog:",
+    "vite-plus": "catalog:"
   }
 }

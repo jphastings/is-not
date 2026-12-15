@@ -9,3 +9,4 @@ node_modules/
 packages/lenses/dist/
 packages/lenses/target/
 packages/sentence/dist/
+.vitest/
