@@ -1,5 +1,11 @@
 # @is-not/sentence
 
+## 0.6.0
+
+### Minor Changes
+
+- a4da8af: Reviews written in Spanish (`es`, including regional tags like `es-MX`) now read as Spanish sentences. Locales can set `nor` to join negated adjectives the way Spanish does ("no es aburrido, complejo ni malo").
+
 ## 0.5.1
 
 ### Patch Changes
