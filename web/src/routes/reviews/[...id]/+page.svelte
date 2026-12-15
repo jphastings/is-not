@@ -4,6 +4,7 @@
   import { page } from '$app/state';
   import { resolveSubject } from '$lib/lenses';
   import { m } from '$lib/paraglide/messages.js';
+  import { typeLabel } from '$lib/subjectType';
   import ReviewRow from '$lib/ReviewRow.svelte';
   import SingleReview from '$lib/SingleReview.svelte';
   import SubjectLinks from '$lib/SubjectLinks.svelte';
@@ -110,7 +111,7 @@
   <main>
     <h1 class="display" class:unresolved>
       {heading}
-      {#if subjectType}<small>({subjectType.replaceAll('-', ' ')})</small>{/if}
+      {#if subjectType}<small>({typeLabel(subjectType)})</small>{/if}
     </h1>
     {#if listing.subject}<div class="subject-links"><SubjectLinks subject={listing.subject} /></div>{/if}
 
@@ -140,7 +141,7 @@
             data-sveltekit-noscroll
             data-sveltekit-keepfocus
           >
-            {t.replaceAll('-', ' ')}
+            {typeLabel(t)}
           </a>
         {/each}
       </nav>{/if}

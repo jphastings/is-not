@@ -1,6 +1,7 @@
 <script lang="ts">
   import type { Tag } from '@is-not/lenses';
   import { m } from '$lib/paraglide/messages.js';
+  import { getLocale, type Locale } from '$lib/paraglide/runtime.js';
   import ClearButton from '$lib/ClearButton.svelte';
 
   let {
@@ -10,6 +11,7 @@
     onnext,
     sole = false,
     nextEmpty = false,
+    locale = getLocale(),
   }: {
     tag: Tag;
     onRemove?: () => void;
@@ -21,14 +23,16 @@
     sole?: boolean;
     /** The next tag's adjective is still empty: the "and" joining to it reads as part of that unfilled prompt too. */
     nextEmpty?: boolean;
+    /** The language of the sentence this row sits in, which is the review's, not necessarily the page's. */
+    locale?: Locale;
   } = $props();
 
   const directions = [
-    { value: 2, label: () => m.dir_2() },
-    { value: 1, label: () => m.dir_1() },
-    { value: 0, label: () => m.dir_0() },
-    { value: -1, label: () => m.dir_m1() },
-    { value: -2, label: () => m.dir_m2() },
+    { value: 2, label: () => m.dir_2({}, { locale }) },
+    { value: 1, label: () => m.dir_1({}, { locale }) },
+    { value: 0, label: () => m.dir_0({}, { locale }) },
+    { value: -1, label: () => m.dir_m1({}, { locale }) },
+    { value: -2, label: () => m.dir_m2({}, { locale }) },
   ];
 
   // The clear button only earns its place once the adjective is done, not
@@ -69,7 +73,7 @@
     class:unfilled={softDirection}
     data-value={directions.find((d) => d.value === tag.direction)?.label()}
   >
-    <select bind:value={tag.direction} aria-label={m.dir_1()}>
+    <select bind:value={tag.direction} aria-label={m.dir_1({}, { locale })}>
       {#each directions as direction (direction.value)}
         <option value={direction.value}>{direction.label()}</option>
       {/each}
@@ -77,7 +81,7 @@
   </span>
   <span
     class="autosize adjective"
-    data-value={tag.adjective || m.adjective_placeholder()}
+    data-value={tag.adjective || m.adjective_placeholder({}, { locale })}
     style:anchor-name={`--adjective-${uid}`}
   >
     <textarea
@@ -93,8 +97,8 @@
         focused = false;
       }}
       class:space-warning={hasSpace}
-      placeholder={m.adjective_placeholder()}
-      aria-label={m.adjective_placeholder()}
+      placeholder={m.adjective_placeholder({}, { locale })}
+      aria-label={m.adjective_placeholder({}, { locale })}
       autocapitalize="none"
     ></textarea>
     {#if complete && onRemove}
@@ -110,7 +114,7 @@
       {m.adjective_space_note()}
     </div>
   </span>{#if separator === 'comma'}<span class="comma">,</span>{' '}{/if}
-  {#if separator === 'and'}{' '}<span class="conj" class:unfilled={nextEmpty}>{m.and()}</span>{' '}{/if}
+  {#if separator === 'and'}{' '}<span class="conj" class:unfilled={nextEmpty}>{m.and({}, { locale })}</span>{' '}{/if}
 </li>
 
 <style>

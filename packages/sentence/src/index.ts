@@ -1,4 +1,5 @@
 import { en } from './locales/en.ts';
+import { es } from './locales/es.ts';
 
 export type Direction = -2 | -1 | 0 | 1 | 2;
 export type Tag = { direction: Direction; adjective: string };
@@ -24,10 +25,12 @@ export type Messages = {
   self: string;
   selfThinks: string;
   somebody: string;
+  /** Replaces the final separator of a negative group ("no es a, b ni c"), where the locale's disjunction can't say it. */
+  nor?: string;
   directions: Record<'2' | '1' | '0' | '-1' | '-2', string>;
 };
 
-const locales: Record<string, Messages> = { en };
+const locales: Record<string, Messages> = { en, es };
 // Neutral (0) sits between positive and negative, matching a strength scale.
 const order: Direction[] = [2, 1, 0, -1, -2];
 
@@ -95,6 +98,7 @@ export function reviewSentence(review: Review, options: SentenceOptions = {}): P
           (t) =>
             ({ kind: 'adjective', text: t.adjective, adjective: t.adjective, direction }) as Part,
         ),
+        direction < 0 ? m.nor : undefined,
       ),
     ]);
   parts.push(...joinParts(list, groups));
@@ -102,17 +106,24 @@ export function reviewSentence(review: Review, options: SentenceOptions = {}): P
 }
 
 // Uses the locale's list formatting ("a, b and c") while keeping every item a typed part.
-function joinParts(list: Intl.ListFormat, items: (Part | Part[])[]): Part[] {
+// The real text goes in, not indices, because some locales pick the separator from the
+// neighbouring word (Spanish "y" becomes "e" before "interesante").
+function joinParts(list: Intl.ListFormat, items: (Part | Part[])[], nor?: string): Part[] {
+  const texts = items.map((item) =>
+    (Array.isArray(item) ? item : [item]).map((p) => p.text).join(''),
+  );
+  const pieces = list.formatToParts(texts);
+  const lastSeparator = pieces.findLastIndex((p) => p.type === 'literal');
   const out: Part[] = [];
   let i = 0;
-  for (const piece of list.formatToParts(items.map((_, n) => String(n)))) {
+  pieces.forEach((piece, n) => {
     if (piece.type === 'element') {
       const item = items[i++];
       out.push(...(Array.isArray(item) ? item : [item]));
     } else {
-      out.push({ kind: 'text', text: piece.value });
+      out.push({ kind: 'text', text: nor && n === lastSeparator ? ` ${nor} ` : piece.value });
     }
-  }
+  });
   return out;
 }
 

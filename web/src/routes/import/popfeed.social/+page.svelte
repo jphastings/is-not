@@ -25,7 +25,7 @@
     SOURCE_KEYS.map((key) => {
       const rating = Number(key);
       const direction = Math.min(2, Math.floor(rating / 2) - 2) as Tag['direction'];
-      return [key, { direction, adjective: 'good' }];
+      return [key, { direction, adjective: m.good_adjective() }];
     }),
   );
 </script>

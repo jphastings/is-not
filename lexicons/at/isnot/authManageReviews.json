@@ -5,7 +5,13 @@
     "main": {
       "type": "permission-set",
       "title": "Manage is/not review records",
+      "title:lang": {
+        "es": "Administrar tus reseñas de is/not"
+      },
       "detail": "Create, update and delete your is/not reviews. Nothing else in your repo.",
+      "detail:lang": {
+        "es": "Crear, actualizar y eliminar tus reseñas de is/not. No toca nada más de tu repositorio."
+      },
       "permissions": [
         {
           "type": "permission",

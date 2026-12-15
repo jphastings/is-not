@@ -1,0 +1,9 @@
+{
+  "review": {
+    "subject": { "uri": "at://did:plc:x/app.rpg.actor/1", "title": "Piranesi" },
+    "tags": [{ "direction": 1, "adjective": "corto" }],
+    "locale": "es"
+  },
+  "options": { "who": { "handle": "jp.example", "did": "did:plc:jp" } },
+  "text": "@jp.example cree que Piranesi es corto"
+}

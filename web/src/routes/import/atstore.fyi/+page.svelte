@@ -13,12 +13,12 @@
     label: key === 'favourite' ? m.import_source_favourite() : m.import_source_rating({ rating: key }),
   }));
   const defaults: Record<string, Tag> = {
-    favourite: { direction: 2, adjective: 'awesome' },
-    '5': { direction: 2, adjective: 'good' },
-    '4': { direction: 1, adjective: 'good' },
-    '3': { direction: 0, adjective: 'good' },
-    '2': { direction: -1, adjective: 'good' },
-    '1': { direction: -2, adjective: 'good' },
+    favourite: { direction: 2, adjective: m.awesome_adjective() },
+    '5': { direction: 2, adjective: m.good_adjective() },
+    '4': { direction: 1, adjective: m.good_adjective() },
+    '3': { direction: 0, adjective: m.good_adjective() },
+    '2': { direction: -1, adjective: m.good_adjective() },
+    '1': { direction: -2, adjective: m.good_adjective() },
   };
 </script>
 

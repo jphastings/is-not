@@ -1,6 +1,6 @@
 import type { Font } from 'opentype.js';
 import { Resvg, initWasm } from '@resvg/resvg-wasm';
-import { reviewSentence, sortTags, type Part, type Tag } from '@is-not/sentence';
+import { resolveLocale, reviewSentence, sortTags, type Part, type Tag } from '@is-not/sentence';
 import faviconRaw from '$lib/assets/favicon.svg?raw';
 import { loadAssets } from './ogAssets';
 
@@ -79,9 +79,21 @@ export function consensusTags(tags: Tag[], limit = 3): Tag[] {
 }
 
 /** A subject listing page's card: the subject's title with its consensus
-    tags, no `who` and no tagline. */
-export function subjectPhrase(subject: { uri: string; title: string }, tags: Tag[]): Part[] {
-  return reviewSentence({ subject, tags: consensusTags(tags) });
+    tags, no `who` and no tagline. Reviews that all share one locale set the
+    grammar; otherwise `fallbackLocale` does. The card image is cached publicly
+    without a Vary, so it keeps the English default rather than the reader's. */
+export function subjectPhrase(
+  subject: { uri: string; title: string },
+  reviews: { tags: Tag[]; locale?: string }[],
+  fallbackLocale = 'en',
+): Part[] {
+  const locales = new Set(reviews.map((r) => resolveLocale(r.locale)));
+  const locale = locales.size === 1 ? [...locales][0] : fallbackLocale;
+  return reviewSentence({
+    subject,
+    tags: consensusTags(reviews.flatMap((r) => r.tags)),
+    locale,
+  });
 }
 
 function pathD(svg: string, className: string): string {

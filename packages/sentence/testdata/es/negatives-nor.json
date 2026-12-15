@@ -1,0 +1,12 @@
+{
+  "review": {
+    "subject": { "uri": "at://did:plc:x/app.rpg.actor/1", "title": "Piranesi" },
+    "tags": [
+      { "direction": -1, "adjective": "aburrido" },
+      { "direction": -1, "adjective": "complejo" },
+      { "direction": -1, "adjective": "malo" }
+    ],
+    "locale": "es"
+  },
+  "text": "Piranesi no es aburrido, complejo ni malo"
+}

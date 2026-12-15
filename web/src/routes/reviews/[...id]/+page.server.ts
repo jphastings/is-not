@@ -16,6 +16,7 @@ import { COLLECTION, singleReview } from '$lib/server/reviews';
 import { subjectPhrase } from '$lib/server/og';
 import { RECORD_URI } from '$lib/review';
 import { m } from '$lib/paraglide/messages.js';
+import { getLocale } from '$lib/paraglide/runtime.js';
 
 const ALL_DIRECTIONS: Direction[] = [2, 1, 0, -1, -2];
 
@@ -113,7 +114,7 @@ export const load: PageServerLoad = async ({ params, url, locals }) => {
           sentence: sentenceText(
             reviewSentence(
               { subject: review.subject, tags: review.tags, locale: review.locale },
-              { who: { handle: review.handle, did: review.did } },
+              { locale: getLocale(), who: { handle: review.handle, did: review.did } },
             ),
           ),
         }),
@@ -184,12 +185,7 @@ export const load: PageServerLoad = async ({ params, url, locals }) => {
 };
 
 function subjectDescription(reviews: ReturnType<typeof listReviews>): string {
-  const sentence = sentenceText(
-    subjectPhrase(
-      reviews[0].subject,
-      reviews.flatMap((r) => r.tags),
-    ),
-  );
+  const sentence = sentenceText(subjectPhrase(reviews[0].subject, reviews, getLocale()));
   return reviews.length === 1
     ? m.meta_subject_one({ sentence })
     : m.meta_subject_many({ sentence, count: reviews.length });

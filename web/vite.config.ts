@@ -16,7 +16,9 @@ export default defineConfig({
     paraglideVitePlugin({
       project: './project.inlang',
       outdir: './src/lib/paraglide',
-      strategy: ['cookie', 'preferredLanguage', 'baseLocale'],
+      // No 'cookie': paraglide writes one on the first visit, not when someone picks a
+      // language, so it would pin them to whichever locales existed that day.
+      strategy: ['preferredLanguage', 'baseLocale'],
     }),
   ],
   test: {
