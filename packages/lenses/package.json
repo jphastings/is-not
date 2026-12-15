@@ -28,8 +28,8 @@
     "test": "cargo test && vp test --run"
   },
   "devDependencies": {
-    "@types/node": "^26.5.1",
-    "vite-plus": "^0.2.7"
+    "@types/node": "^26.6.12",
+    "vite-plus": "^0.2.9"
   },
   "engines": {
     "node": ">=20"
